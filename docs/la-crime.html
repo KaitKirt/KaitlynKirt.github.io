@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<link rel="canonical" href="https://kaitlynkirt.com/la-crime.html">
+<meta name="description" content="LA Crime Research — Spatial joins, time series analysis and linear regression.">
+<meta property="og:title" content="LA Crime Research">
+<meta property="og:type" content="article">
+<meta property="og:description" content="LA Crime Research — Spatial joins, time series analysis and linear regression.">
+<meta property="og:url" content="https://kaitlynkirt.com/la-crime.html">
+<meta property="og:image" content="https://kaitlynkirt.com/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kaitlyn Kirt · Human behavior, data and AI · Rose glass brain">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LA Crime Research · Kaitlyn Kirt">
+<meta name="twitter:description" content="LA Crime Research — Spatial joins, time series analysis and linear regression.">
+<meta name="twitter:image" content="https://kaitlynkirt.com/share.jpg">
+
+<meta name="referrer" content="no-referrer">
+<title>LA Crime Research · Kaitlyn Kirt</title>
+<link rel="icon" sizes="32x32" href="kk-32.png">
+<link rel="icon" sizes="512x512" href="kk-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="kk-180.png">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="aFT67PxzY382XsXX63LUYL6GYFcan6NJrKp-VPjfJMShrpsGFUt8oXzawIA.woff2">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="nwpBtKy2OAdR1K-IwhWudF-R9QMylBJAV3Bo8Ky461EN.woff2">
+<link rel="stylesheet" href="style.css">
+<body class="a">
+<a class="skip" href="#top">Skip to article</a>
+<header>
+<a class="mark" href="index.html#top" aria-label="KK · Kaitlyn Kirt home">K<i>K</i></a>
+<button id="menu" aria-expanded="false" aria-controls="sections" hidden>Menu</button>
+<nav id="sections" aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#experience">Experience</a><a href="index.html#skills">Skills</a><a href="index.html#education">Education</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav>
+<div class="docs"><a href="/documents/Kaitlyn_Kirt_Resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Résumé (PDF, opens in a new tab)">Résumé ↗</a><a href="/documents/Kaitlyn_Kirt_CV.pdf" target="_blank" rel="noopener noreferrer" aria-label="CV (PDF, opens in a new tab)">CV ↗</a></div>
+</header>
+<main id="top" class="publication"><a class="jump" href="index.html#work">← Selected work</a><article><small>09 &nbsp; / &nbsp; Spatial and time series analysis</small><h1>LA Crime Research</h1><dl class="case-facts"><div><dt>Project type</dt><dd>Collaborative academic project</dd></div><div><dt>My role</dt><dd>Report co-author</dd></div><div><dt>Institution</dt><dd>Rice University</dd></div><div><dt>Course</dt><dd>STAT 405 · R for Data Science</dd></div><div><dt>Dates</dt><dd>Spring 2025</dd></div><div><dt>Methods</dt><dd>Spatial joins, time series analysis and linear regression</dd></div><div><dt>Tools</dt><dd>R, sf and tidyverse</dd></div><div><dt>Resources</dt><dd><a class="jump" target="_blank" rel="noopener noreferrer" href="https://catalog.data.gov/dataset/crime-data-from-2020-to-present">Explore the Los Angeles dataset ↗</a></dd></div></dl><p class="lead">A citywide trend can hide very different patterns across neighborhoods. In a team study of Los Angeles crime reports, we examined how homicide counts changed around the start of the pandemic and how those changes varied across areas grouped by income. I was especially interested in what happens when we switch from a map of incidents to a weekly time series. The two views answer different questions.</p><section><h2>Two scales of analysis</h2><div><p>Our group report, Homicide Increases in the COVID-19 Era, lists Marco Stine, Kevin Hu, Bianca Schutz and me as authors. We examined public Los Angeles Police Department records alongside Census income data. Our question was whether the changes visible around 2020 looked similar across areas with different household incomes.</p><p>We needed to keep two outcomes separate. Our neighborhood comparison focused on homicides. A second analysis looked at weekly counts across a broader set of reported crimes. An association in the weekly series would tell us little on its own about what happened to homicide counts in a particular neighborhood.</p></div></section><section><h2>Linking places and dates</h2><div><p>We combined the historical and newer incident files in R. Using the sf package, we represented locations as points and joined them to Census ZIP Code Tabulation Areas. That gave us a geographic unit we could match to area income estimates. We grouped areas by income quartile and compared annual homicide counts from 2018 through 2023.</p><p>The time series took a different route through the records. We grouped incidents by the week they were reported and paired each weekly count with the preceding week’s count. The distinction between report date and occurrence date matters whenever an incident is recorded after it happens.</p></div></section><figure class="diagram"><small>From records to comparisons</small><p>LAPD reports → Weekly counts → Lagged regression</p><p>Incident coordinates → Census areas → Income groups</p><figcaption>Two analysis paths · The weekly model covers reported crime more broadly than the homicide comparison.</figcaption></figure><section><h2>What the models picked up</h2><div><p>Our weekly regression included both a time index and the previous week’s count. Higher counts in one week tended to be followed by higher counts in the next. After accounting for that relationship, the time index gave little evidence of a steady linear trend (p = 0.210). A short-lived change around a particular event could still occur within that longer series.</p><p>In a separate regression across geographic areas, the median income term had a p-value of 0.082. That result left considerable uncertainty about the association. Income alone explained little of the variation in counts, and an area median cannot tell us the income of any individual.</p></div></section><section><h2>Why the denominator matters</h2><div><p>A larger area population can produce more reports even when individual risk is similar. The plotted totals are counts, so I would want population denominators before comparing rates. I would also check whether reporting practices changed across the source files. Those steps would help distinguish a change in the recorded series from a change in the underlying incidence of crime.</p></div></section><section><h2>Related work</h2><div><a class="jump" href="bayesian-heart-disease.html">Bayesian Heart Disease Analysis →</a><br><a class="jump" href="song-mood.html">Song Mood Prediction →</a><br><a class="jump" href="happiness-an-economic-and-social-analysis.html">Happiness: An Economic and Social Analysis →</a><br><a class="jump" href="index.html?show=all#work">← All projects</a></div></section><nav class="pager" aria-label="Project sequence"><a href="esther.html"><small>← Previous</small><br>ESTHER Usability Research</a><a href="moral-stance.html"><small>Next →</small><br>Moral Stance and Recursive Ideologies</a></nav></article><dialog aria-label="Expanded figure"><button autofocus>Close ×</button><div></div></dialog></main><footer><span>© <span id="year"></span> Kaitlyn Kirt</span><a href="#top">Back to top ↑</a><button id="motion">Pause motion</button></footer>
+
+<script src="app.js"></script>
+<script src="motion.js"></script><script src="polish.js"></script></body></html>
